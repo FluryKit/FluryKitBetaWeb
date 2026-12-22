@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | FluryKit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo-mark">
+          <img src="https://file.garden/Zi882vZK7yH8-ClP/LogoWhite.png" alt="Logo" />
+          <span>FluryKit</span>
+        </a>
+        <span class="hand-tag" data-i18n="temp_tag">~ temporary tag</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="navDrawer" class="nav-strip" aria-label="Primary">
+    <div class="drawer-head">
+      <span class="logo-mark">FluryKit</span>
+      <button type="button" id="closeDrawerBtn" class="hamburger-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-pagedoll">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092418_pvDLPhq4aIFqLZf.png" alt="FluryKit pagedoll" />
+    </div>
+  </nav>
+
+  <main>
+    <section class="section gallery-section">
+      <div class="wrap">
+        <header class="gallery-intro">
+          <div class="gallery-intro-copy">
+            <span class="hand-tag" data-i18n="gallery_tag">A few favorite things</span>
+            <h1 data-i18n="gallery_title">Gallery</h1>
+            <p data-i18n="gallery_sub">A little collection of my artwork. Pick a piece to see it up close!</p>
+          </div>
+        </header>
+
+        <div class="filter-row gallery-filters" data-filter-group data-filter-selector=".gallery-item" data-filter-attr="data-tags">
+          <button class="pill active" data-filter="all" data-i18n="filter_all">All</button>
+          <button class="pill" data-filter="chibi" data-i18n="filter_chibi">Chibi</button>
+          <button class="pill" data-filter="illustration" data-i18n="filter_illustration">Illustration</button>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-item" data-tags="chibi">
+            <button type="button" class="thumb" aria-label="View chibi artwork" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/ChibiGIFT_WM.png', 'Chibi artwork')">
+              <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/ChibiGIFT_WM.png" alt="Chibi artwork" loading="lazy" />
+              <span class="thumb-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="gallery_view">View artwork</span></span>
+            </button>
+            <div class="gallery-item-info">
+              <div class="gallery-item-heading">
+                <h2 data-i18n="gallery_piece_chibi">Chibi piece</h2>
+                <i class="fa-solid fa-heart" aria-hidden="true"></i>
+              </div>
+              <p data-i18n="gallery_piece_chibi_note">A little chibi from my collection.</p>
+              <span class="tag" data-i18n="filter_chibi">Chibi</span>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-tags="illustration">
+            <button type="button" class="thumb" aria-label="View illustration artwork" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/A1_BrokenGhostblade.png', 'Illustration artwork')">
+              <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/A1_BrokenGhostblade.png" alt="Illustration artwork" loading="lazy" />
+              <span class="thumb-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="gallery_view">View artwork</span></span>
+            </button>
+            <div class="gallery-item-info">
+              <div class="gallery-item-heading">
+                <h2 data-i18n="gallery_piece_illustration">Illustration</h2>
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+              <p data-i18n="gallery_piece_illustration_note">A character illustration from my collection.</p>
+              <span class="tag" data-i18n="filter_illustration">Illustration</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightboxOverlay" class="overlay" data-close="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" class="lightbox-img" alt="Zoomed image" />
+    <div id="lightboxCaption" class="caption-soft"></div>
+  </div>
+
+  <div class="live-pill">
+    <span class="dot-live"></span>
+    <span id="localTime">--:--</span>
+    <span>•</span>
+    <strong id="currentActivity">Checking...</strong>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>FluryKit</strong> — © <span id="year"></span></div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+        <a href="https://flurykit.carrd.co" target="_blank" aria-label="Carrd"><i class="fa-solid fa-id-card"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

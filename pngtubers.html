@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PNGTubers | FluryKit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo-mark">
+          <img src="https://file.garden/Zi882vZK7yH8-ClP/LogoWhite.png" alt="Logo" />
+          <span>FluryKit</span>
+        </a>
+        <span class="hand-tag" data-i18n="temp_tag">~ hellow there!</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="navDrawer" class="nav-strip" aria-label="Primary">
+    <div class="drawer-head">
+      <span class="logo-mark">FluryKit</span>
+      <button type="button" id="closeDrawerBtn" class="hamburger-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-pagedoll">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092418_pvDLPhq4aIFqLZf.png" alt="FluryKit pagedoll" />
+    </div>
+  </nav>
+
+  <main class="pngtuber-page">
+    <header class="pngtuber-hero">
+      <div>
+        <span class="hand-tag">My little model family</span>
+        <h1>PNGTubeRemix</h1>
+        <p>A little family album of the characters and streamers I have brought to life, one model at a time.</p>
+      </div>
+      <div class="pngtuber-hero-mark" aria-hidden="true">
+        <i class="fa-solid fa-desktop"></i>
+        <span>01</span>
+      </div>
+    </header>
+
+    <div class="pngtuber-filter-row" role="group" aria-label="PNGTuber categories">
+      <button type="button" class="active" data-png-filter="all">All models</button>
+      <button type="button" data-png-filter="online">Online</button>
+      <button type="button" data-png-filter="offline">Offline</button>
+    </div>
+
+    <div class="pngtuber-browser">
+      <aside class="pngtuber-index" aria-label="Model index">
+        <span class="pngtuber-index-label">Model archive</span>
+        <div class="pngtuber-year active" data-png-year-jump="2026"><strong>2026</strong><span>01 model</span></div>
+        <div class="pngtuber-year" data-png-year-jump="2025"><strong>2025</strong><span>01 model</span></div>
+        <div class="pngtuber-year" data-png-year-jump="2024"><strong>2024</strong><span>01 model</span></div>
+      </aside>
+
+      <section class="pngtuber-grid" aria-label="PNGTuber models">
+        <article class="pngtuber-card" data-png-status="online" data-png-year="2026">
+          <button type="button" class="pngtuber-image" aria-label="View placeholder model 1" onclick="openLightbox(this.querySelector('img').src, 'PNGTuber model — placeholder')">
+            <img src="https://via.placeholder.com/240x240/25201d/d9a773?text=Model+01" alt="Placeholder PNGTuber model 1" />
+          </button>
+          <div class="pngtuber-card-copy">
+            <div class="pngtuber-card-top">
+              <span class="pngtuber-year">2026</span>
+              <span class="pngtuber-status">Online</span>
+            </div>
+            <h2>Model Name 01</h2>
+            <p>A cheerful streaming model with a bright personality and active creator.</p>
+            <div class="pngtuber-card-bottom">
+              <div class="pngtuber-owner"><span>Owner</span><strong>Creator Name</strong></div>
+              <div class="pngtuber-links">
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitch"></i></a>
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pngtuber-card" data-png-status="offline" data-png-year="2025">
+          <button type="button" class="pngtuber-image" aria-label="View placeholder model 2" onclick="openLightbox(this.querySelector('img').src, 'PNGTuber model — placeholder')">
+            <img src="https://via.placeholder.com/240x240/25201d/8da682?text=Model+02" alt="Placeholder PNGTuber model 2" />
+          </button>
+          <div class="pngtuber-card-copy">
+            <div class="pngtuber-card-top">
+              <span class="pngtuber-year">2025</span>
+              <span class="pngtuber-status pngtuber-status-offline">Offline</span>
+            </div>
+            <h2>Model Name 02</h2>
+            <p>A private or off-screen model used for events, recordings, or personal projects.</p>
+            <div class="pngtuber-card-bottom">
+              <div class="pngtuber-owner"><span>Owner</span><strong>Creator Name</strong></div>
+              <div class="pngtuber-links">
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pngtuber-card" data-png-status="offline" data-png-year="2024">
+          <button type="button" class="pngtuber-image" aria-label="View placeholder model 3" onclick="openLightbox(this.querySelector('img').src, 'PNGTuber model — placeholder')">
+            <img src="https://via.placeholder.com/240x240/25201d/c97b63?text=Model+03" alt="Placeholder PNGTuber model 3" />
+          </button>
+          <div class="pngtuber-card-copy">
+            <div class="pngtuber-card-top">
+              <span class="pngtuber-year">2024</span>
+              <span class="pngtuber-status pngtuber-status-offline">Offline</span>
+            </div>
+            <h2>Model Name 03</h2>
+            <p>An older model used for other projects or kept private by the owner.</p>
+            <div class="pngtuber-card-bottom">
+              <div class="pngtuber-owner"><span>Owner</span><strong>Creator Name</strong></div>
+              <div class="pngtuber-links">
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitch"></i></a>
+                <a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="lightboxOverlay" class="overlay" data-close="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" class="lightbox-img" alt="Zoomed PNGTuber model" />
+    <div id="lightboxCaption" class="caption-soft"></div>
+  </div>
+
+  <div class="live-pill">
+    <span class="dot-live"></span>
+    <span id="localTime">--:--</span>
+    <span>•</span>
+    <strong id="currentActivity">Checking...</strong>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>FluryKit</strong> — © <span id="year"></span></div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+        <a href="https://flurykit.carrd.co" target="_blank" aria-label="Carrd"><i class="fa-solid fa-id-card"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

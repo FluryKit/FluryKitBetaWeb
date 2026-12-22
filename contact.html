@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | FluryKit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo-mark">
+          <img src="https://file.garden/Zi882vZK7yH8-ClP/LogoWhite.png" alt="Logo" />
+          <span>FluryKit</span>
+        </a>
+        <span class="hand-tag" data-i18n="temp_tag">~ hellow there!</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="navDrawer" class="nav-strip" aria-label="Primary">
+    <div class="drawer-head">
+      <span class="logo-mark">FluryKit</span>
+      <button type="button" id="closeDrawerBtn" class="hamburger-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-pagedoll">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092418_pvDLPhq4aIFqLZf.png" alt="FluryKit pagedoll" />
+    </div>
+  </nav>
+
+  <main class="contact-page">
+    <header class="contact-hero">
+      <div>
+        <span class="hand-tag" data-i18n="contact_tag">Send a little note</span>
+        <h1 data-i18n="contact_title">How would you like to reach me?</h1>
+      </div>
+      <p data-i18n="contact_intro">Choose the quickest route below. Commission requests go through VGen or the commission form, while the contact desk is best for general questions and shop feedback.</p>
+    </header>
+
+    <section class="contact-routes" aria-label="Contact methods">
+      <article class="contact-route contact-route-main">
+        <span class="contact-route-number">01</span>
+        <div class="contact-route-icon" aria-hidden="true"><i class="fa-brands fa-instagram"></i></div>
+        <div class="contact-route-copy">
+          <h2>Instagram</h2>
+          <p>My most active place for quick chats and general questions.</p>
+        </div>
+        <a class="contact-route-link" href="https://www.instagram.com/flurykits/" target="_blank" rel="noopener noreferrer">
+          <span>@flurykits</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <article class="contact-route">
+        <span class="contact-route-number">02</span>
+        <div class="contact-route-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+        <div class="contact-route-copy">
+          <h2>VGen</h2>
+          <p>Best for commission availability and custom artwork requests.</p>
+        </div>
+        <a class="contact-route-link" href="https://vgen.co/flurykit" target="_blank" rel="noopener noreferrer">
+          <span>Visit VGen</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <article class="contact-route">
+        <span class="contact-route-number">03</span>
+        <div class="contact-route-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="contact-route-copy">
+          <h2>Order form</h2>
+          <p>Use the local Google Form for Indonesian ordering and international form orders.</p>
+        </div>
+        <a class="contact-route-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform" target="_blank" rel="noopener noreferrer">
+          <span>Open form</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+    </section>
+
+    <section class="contact-letter" aria-labelledby="contactLetterTitle">
+      <div class="contact-letter-heading">
+        <div>
+          <span class="hand-tag" data-i18n="contact_form_tag">Write me a note</span>
+          <h2 id="contactLetterTitle" data-i18n="contact_form_title">Send a direct message</h2>
+        </div>
+        <span class="contact-envelope" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+      </div>
+
+      <p class="contact-form-note">For commission requests, please visit the <a href="commissions.html">Commission page</a>. Use this form for reviews, shop questions, or general messages.</p>
+
+      <form id="contactForm" class="contact-form" action="https://script.google.com/macros/s/AKfycbwbBlzHi4hpE3kGbm93n5A7hK4_dTkvaZPt7a2tm42ALtQQteREles-deaBpSxKYSBg/exec" method="POST">
+        <div class="contact-form-row">
+          <label>
+            <span>Name *</span>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            <span>Email *</span>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required />
+          </label>
+        </div>
+        <div class="contact-form-row">
+          <label>
+            <span>Subject *</span>
+            <input type="text" id="subject" name="subject" placeholder="What is this about?" required />
+          </label>
+          <label>
+            <span>Social handle <small>(optional)</small></span>
+            <input type="text" id="handle" name="handle" placeholder="@username" />
+          </label>
+        </div>
+        <label>
+          <span>Message *</span>
+          <textarea id="message" name="message" rows="6" placeholder="Write your message here... ♡" required></textarea>
+        </label>
+        <label class="contact-file">
+          <span>Reference or image <small>(optional, up to 3 MB)</small></span>
+          <input type="file" id="imageFile" name="imageFile" accept="image/*" />
+        </label>
+        <button type="submit" id="btnSubmit" class="contact-submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Send message</span>
+        </button>
+        <p id="formStatus" class="contact-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="contact-social" aria-labelledby="contactSocialTitle">
+      <div>
+        <span class="hand-tag">Elsewhere online</span>
+        <h2 id="contactSocialTitle">Find me around the internet</h2>
+      </div>
+      <div class="contact-social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://cara.app/flurykit" target="_blank" aria-label="Cara"><i class="fa-solid fa-palette"></i></a>
+        <a href="https://flurykit.tumblr.com" target="_blank" aria-label="Tumblr"><i class="fa-brands fa-tumblr"></i></a>
+        <a href="https://youtube.com/@flurykit" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="live-pill">
+    <span class="dot-live"></span>
+    <span id="localTime">--:--</span>
+    <span>•</span>
+    <strong id="currentActivity">Checking...</strong>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>FluryKit</strong> — © <span id="year"></span></div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+        <a href="https://flurykit.carrd.co" target="_blank" aria-label="Carrd"><i class="fa-solid fa-id-card"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commissions | FluryKit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo-mark">
+          <img src="https://file.garden/Zi882vZK7yH8-ClP/LogoWhite.png" alt="Logo" />
+          <span>FluryKit</span>
+        </a>
+        <span class="hand-tag" data-i18n="temp_tag">~ temporary tag</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="navDrawer" class="nav-strip" aria-label="Primary">
+    <div class="drawer-head">
+      <span class="logo-mark">FluryKit</span>
+      <button type="button" id="closeDrawerBtn" class="hamburger-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-pagedoll">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092418_pvDLPhq4aIFqLZf.png" alt="FluryKit pagedoll" />
+    </div>
+  </nav>
+
+  <main>
+    <section class="section commission-page">
+      <div class="wrap">
+        <img class="commission-logo" src="https://file.garden/Zi882vZK7yH8-ClP/CommissionFiles/FluryKitLogo.png" alt="FluryKit Commission logo" />
+        <header class="commission-hero">
+          <div class="commission-hero-copy">
+            <span class="hand-tag" data-i18n="comm_tag">Let's make something together</span>
+            <h1 data-i18n="comm_title">Commissions</h1>
+            <p data-i18n="comm_intro">Choose a style, peek at the options, and find the best way to order.</p>
+            <div class="commission-hero-actions">
+              <div id="commissionStatus" class="status-badge closed" role="status" aria-live="polite"><span class="status-dot"></span><span class="status-label">Checking status...</span></div>
+              <a href="https://www.sieve.page/flurykit" target="_blank" rel="noopener noreferrer" class="btn btn-caramel">
+                <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                <span data-i18n="btn_queue">View queue</span>
+              </a>
+              <button type="button" id="openTosBtn" class="btn btn-sage">
+                <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+                <span data-i18n="btn_tos">Read my TOS</span>
+              </button>
+            </div>
+          </div>
+          <div class="commission-hero-art" aria-hidden="true">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/thumbnails/114999273_hy8_29753774.jpg?1772365298" alt="" />
+            <span><i class="fa-solid fa-heart"></i></span>
+          </div>
+        </header>
+
+        <section class="commission-preferences" aria-labelledby="prefTitle">
+          <div class="commission-section-heading">
+            <span class="hand-tag" data-i18n="comm_pref_tag">Before you order</span>
+            <h2 id="prefTitle" data-i18n="pref_title">My comfort zone</h2>
+          </div>
+          <div class="preference-grid">
+            <article class="preference-card preference-comfy">
+              <h3><i class="fa-solid fa-leaf" aria-hidden="true"></i><span data-i18n="pref_comfy">Comfortable</span></h3>
+              <p data-i18n="pref_comfy_body">Feral characters, hybrids, and accessories.</p>
+            </article>
+            <article class="preference-card preference-try">
+              <h3><i class="fa-solid fa-sun" aria-hidden="true"></i><span data-i18n="pref_try">Can try</span></h3>
+              <p data-i18n="pref_try_body">Anthro, reptiles or dragons, and light outfits.</p>
+            </article>
+            <article class="preference-card preference-no">
+              <h3><i class="fa-solid fa-seedling" aria-hidden="true"></i><span data-i18n="pref_no">Won't draw</span></h3>
+              <p data-i18n="pref_no_body">Non-chibi humanoids, full mecha, and very complex outfits.</p>
+            </article>
+          </div>
+          <div class="commission-notes">
+            <div class="rush-note">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <p><strong data-i18n="rush_title">Need it sooner?</strong><span data-i18n="rush_copy">Priority: +50% · same month: +75% · same week: +100%. Please ask before ordering.</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="commission-services" aria-labelledby="servicesTitle">
+          <div class="commission-section-heading services-heading">
+            <div>
+              <span class="hand-tag" data-i18n="services_tag">Pick your favorite</span>
+              <h2 id="servicesTitle" data-i18n="services_title">Commission menu</h2>
+            </div>
+            <p data-locale="en">Prices are in USD. Choose a listing below, then order through VGen, Ko-fi, or Google Form.</p>
+            <p data-locale="id">Harga ditampilkan dalam IDR. Untuk pemesanan lokal, gunakan Google Form pada kartu komisi.</p>
+          </div>
+
+          <div class="filter-row commission-filters" data-filter-group data-filter-selector=".service-card" data-filter-attr="data-category">
+            <button type="button" class="pill active" data-filter="all" data-i18n="filter_all">All</button>
+            <button type="button" class="pill" data-filter="illustration" data-i18n="filter_illustration">Illustration</button>
+            <button type="button" class="pill" data-filter="cute" data-i18n="filter_cute">Icons & cute art</button>
+            <button type="button" class="pill" data-filter="pixel" data-i18n="filter_pixel">Pixel art</button>
+            <button type="button" class="pill" data-filter="design" data-i18n="filter_design">Character design</button>
+            <button type="button" class="pill" data-filter="pngtuber" data-i18n="filter_pngtuber">PNGTuber</button>
+            <button type="button" class="pill" data-filter="ajpw" data-i18n="filter_ajpw">AJPW</button>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card icon-headshot-card" data-category="illustration">
+              <div class="icon-headshot-carousel" data-icon-carousel aria-label="Icon and headshot samples">
+                <div class="icon-headshot-track">
+                  <button type="button" class="icon-headshot-slide" aria-label="View flat color icon sample" onclick="openLightbox('https://f2.toyhou.se/file/f2-toyhou-se/images/128319128_51Chusifs9Xipzf.png', 'Sep 2026 • Flat Color')">
+                    <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/128319128_51Chusifs9Xipzf.png" alt="Flat color icon illustration sample" loading="lazy" />
+                    <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+                  </button>
+                  <button type="button" class="icon-headshot-slide" aria-label="View icon commission sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Icon_averixi_Discord_BlueBG_WM.png', 'Icon commission • Averixi')">
+                    <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Icon_averixi_Discord_BlueBG_WM.png" alt="Icon commission sample" loading="lazy" />
+                    <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+                  </button>
+                  <button type="button" class="icon-headshot-slide" aria-label="View second icon commission sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/WiggleIcon_Hoshi_WM.gif', 'Icon commission • Hoshi')">
+                    <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/WiggleIcon_Hoshi_WM.gif" alt="Animated icon commission sample" loading="lazy" />
+                    <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+                  </button>
+                </div>
+                <button type="button" class="icon-carousel-arrow icon-carousel-prev" aria-label="Previous example"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="icon-carousel-arrow icon-carousel-next" aria-label="Next example"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <div class="icon-carousel-dots" aria-label="Choose an example"></div>
+              </div>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_illustration">Illustration</span>
+                <h3>Icon / Headshot</h3>
+                <div class="service-prices" aria-label="Icon and headshot prices">
+                  <p class="service-price icon-main-price"><span data-i18n="flat_color">Flat color</span><strong><span class="price-en">$20</span><span class="price-id">Rp200k</span></strong></p>
+                  <p class="service-price"><span data-i18n="shaded">Shaded</span><strong><span class="price-en">$30</span><span class="price-id">Rp300k</span></strong></p>
+                </div>
+                <details class="service-details"><summary data-i18n="service_options">Desc &amp; Add-ons</summary>
+                  <div class="icon-detail-block">
+                    <p><span data-i18n="icon_description">Canvas size usually 1000–2500px or larger depending on the piece, or can be requested. Simple white outline can be added if wanted. Base price is flat color!</span><br><br>
+                      <strong data-i18n="revisions_label">Revisions:</strong> <span data-i18n="icon_revisions">major up to 5 (sketch), minor up to 3 per WIP/final update. Please give clear notes to avoid extra revisions.</span><br><br>
+                      <i class="fa-solid fa-triangle-exclamation"></i> <strong data-i18n="scene_background">Scene background</strong>: <span data-i18n="icon_scene_note">only available for shaded commissions.</span>
+                    </p>
+                    <h4 data-i18n="what_you_get">What you get</h4>
+                    <ul>
+                      <li><span>✦ <span data-i18n="icon_preview">Watermarked preview + final non-watermarked file</span></span></li>
+                      <li><span>✦ <span data-i18n="icon_background">Solid color background by default. Transparent/no background or a simple pattern/abstract available upon request.</span></span></li>
+                    </ul>
+                  </div>
+                  <div class="icon-detail-block">
+                    <h4 data-i18n="add_ons">Add-ons</h4>
+                    <ul>
+                      <li><span data-i18n="extra_character">Extra character</span><strong>+80%</strong></li>
+                      <li><span data-i18n="simple_background">Simple background</span><strong><span class="price-en">+$5–20</span><span class="price-id">Rp50k–150k</span></strong></li>
+                      <li><span data-i18n="scene_background">Scene background</span><strong data-i18n="quote">Quote</strong></li>
+                    </ul>
+                  </div>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/illustration-icon-headshot-furry-feral/dad9dd5e-f115-4f84-984b-e574211abef7" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Icon%2FHeadshot" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card icon-headshot-card" data-category="illustration">
+              <div class="icon-headshot-carousel" data-icon-carousel aria-label="Icon and headshot samples">
+                <div class="icon-headshot-track">
+                  <button type="button" class="icon-headshot-slide" aria-label="View flat color icon sample" onclick="openLightbox('https://f2.toyhou.se/file/f2-toyhou-se/images/132500421_ntW0uGZHESruGEw.png', 'Dec 2026 • Shaded')">
+                    <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/132500421_ntW0uGZHESruGEw.png" alt="Flat color icon illustration sample" loading="lazy" />
+                    <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+                  </button>
+                  <button type="button" class="icon-headshot-slide" aria-label="View icon commission sample" onclick="openLightbox('https://f2.toyhou.se/file/f2-toyhou-se/images/131080959_FasYRL2rtkJFzu6.png?1794480771', 'Nov 2026 • Shaded')">
+                    <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/131080959_FasYRL2rtkJFzu6.png?1794480771" alt="Icon commission sample" loading="lazy" />
+                    <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+                  </button>
+                </div>
+                <button type="button" class="icon-carousel-arrow icon-carousel-prev" aria-label="Previous example"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="icon-carousel-arrow icon-carousel-next" aria-label="Next example"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <div class="icon-carousel-dots" aria-label="Choose an example"></div>
+              </div>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_illustration">Illustration</span>
+                <h3>Bust</h3>
+                <div class="service-prices" aria-label="Icon and headshot prices">
+                  <p class="service-price icon-main-price"><span data-i18n="flat_color">Flat color</span><strong><span class="price-en">$28</span><span class="price-id">Rp300k</span></strong></p>
+                  <p class="service-price"><span data-i18n="shaded">Shaded</span><strong><span class="price-en">$42</span><span class="price-id">Rp450k</span></strong></p>
+                </div>
+                <details class="service-details"><summary data-i18n="service_options">Desc &amp; Add-ons</summary>
+                  <div class="icon-detail-block">
+                    <p><span data-i18n="bust_description">Bust artwork uses the same canvas and revision limits as the Icon / Headshot listing. Base price is flat color!</span><br><br>
+                      <strong data-i18n="revisions_label">Revisions:</strong> <span data-i18n="bust_revisions">major up to 5 (sketch), minor up to 3 per WIP/final update. Please give clear notes to avoid extra revisions.</span><br><br>
+                      <i class="fa-solid fa-triangle-exclamation"></i> <strong data-i18n="scene_background">Scene background</strong>: <span data-i18n="bust_scene_note">only available for shaded commissions.</span>
+                    </p>
+                    <h4 data-i18n="what_you_get">What you get</h4>
+                    <ul>
+                      <li><span>✦ <span data-i18n="bust_preview">Watermarked preview + final non-watermarked file</span></span></li>
+                      <li><span>✦ <span data-i18n="bust_background">Solid color background by default. Transparent/no background or a simple pattern/abstract available upon request.</span></span></li>
+                    </ul>
+                  </div>
+                  <div class="icon-detail-block">
+                    <h4 data-i18n="add_ons">Add-ons</h4>
+                    <ul>
+                      <li><span data-i18n="extra_character">Extra character</span><strong>+80%</strong></li>
+                      <li><span data-i18n="simple_background">Simple background</span><strong><span class="price-en">+$5–20</span><span class="price-id">Rp50k–150k</span></strong></li>
+                      <li><span data-i18n="scene_background">Scene background</span><strong data-i18n="quote">Quote</strong></li>
+                    </ul>
+                  </div>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/illustration-icon-headshot-furry-feral/dad9dd5e-f115-4f84-984b-e574211abef7" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Icon%2FHeadshot" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="illustration">
+              <button type="button" class="service-image" aria-label="View halfbody illustration sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/RuneSiblings.png', 'Halfbody illustration')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/RuneSiblings.png" alt="Halfbody illustration sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_illustration">Illustration</span>
+                <h3>Halfbody</h3>
+                <p class="service-price"><span data-i18n="flat_color">Flat color</span><strong><span class="price-en">$40</span><span class="price-id">Rp180k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Shaded</span><strong><span class="price-en">$60</span><span class="price-id">Rp200k</span></strong></li><li><span>Extra character</span><strong>+80%</strong></li><li><span>Simple background</span><strong><span class="price-en">+$5–20</span><span class="price-id">Rp25–75k</span></strong></li><li><span>Scene background</span><strong>Quote</strong></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/halfbody-illustration-aug-waitlist/62ff11d1-cf12-41ff-b9fa-031486477768" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Halfbody" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="illustration">
+              <button type="button" class="service-image" aria-label="View fullbody illustration sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/A1_BrokenGhostblade.png', 'Fullbody illustration')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/A1_BrokenGhostblade.png" alt="Fullbody illustration sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_illustration">Illustration</span>
+                <h3>Fullbody</h3>
+                <p class="service-price"><span data-i18n="flat_color">Flat color</span><strong><span class="price-en">$52</span><span class="price-id">Rp250k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Shaded</span><strong><span class="price-en">$78</span><span class="price-id">Rp300k</span></strong></li><li><span>Extra character</span><strong>+80%</strong></li><li><span>Simple background</span><strong><span class="price-en">+$5–20</span><span class="price-id">Rp25–75k</span></strong></li><li><span>Scene background</span><strong>Quote</strong></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/fullbody-illustration-aug-waitlist/bf467a97-fdb7-46cf-abb5-384f0b271abc" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Fullbody" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="cute">
+              <button type="button" class="service-image" aria-label="View symmetrical icon sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/SymmetricalIcon_ampersattical_UnshadedWM.png', 'Symmetrical icon')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/SymmetricalIcon_ampersattical_UnshadedWM.png" alt="Symmetrical icon sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_cute">Icons &amp; cute art</span>
+                <h3>Symmetrical Icon</h3>
+                <p class="service-price"><span data-i18n="unshaded">Unshaded</span><strong><span class="price-en">$18</span><span class="price-id">Rp70k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Shaded</span><strong><span class="price-en">$25</span><span class="price-id">Rp90k</span></strong></li><li><span>Asymmetrical design</span><strong><span class="price-en">+$5</span><span class="price-id" data-i18n="idr_quote">IDR via Google Form</span></strong></li><li><span>Extra character</span><strong>+100%</strong></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/symmetrical-icon-furry-feral/88b152f6-446d-424d-8b58-18a0e04f6a1a" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Symmetrical+Icon" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="cute">
+              <button type="button" class="service-image" aria-label="View wiggle icon sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/WiggleIcon_ChocoChan_VgennoPink_WM.gif', 'Wiggle icon')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/WiggleIcon_ChocoChan_VgennoPink_WM.gif" alt="Animated wiggle icon sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_cute">Icons &amp; cute art</span>
+                <h3>Wiggle Icon</h3>
+                <p class="service-price"><span data-i18n="fully_shaded">Fully shaded</span><strong><span class="price-en">$45</span><span class="price-id">Rp160k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Extra character</span><strong>+100%</strong></li><li><span>Background</span><strong><span class="price-en">+$5–20</span><span class="price-id">Rp25–75k</span></strong></li><li><span>Three-frame animation</span></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/wiggle-icon/6fdbb92b-1039-4d18-a9fe-77fa6bfb9280" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/c/3c27a85008" target="_blank" rel="noopener noreferrer">Order on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Wiggle+Icon" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="cute">
+              <button type="button" class="service-image" aria-label="View chibi art sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/ChibiGIFT_WM.png', 'Chibi art')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/ChibiGIFT_WM.png" alt="Chibi art sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_cute">Icons &amp; cute art</span>
+                <h3>Chibi Art</h3>
+                <p class="service-price"><span data-i18n="fully_shaded">Fully shaded</span><strong><span class="price-en">$30</span><span class="price-id">Rp100k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Extra character</span><strong>+100%</strong></li><li><span>Simple background</span><strong><span class="price-en">+$5–20</span><span class="price-id">Rp25–75k</span></strong></li><li><span>Scene background</span><strong>Quote</strong></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/chibi-fullbody/94522f4f-a557-4919-81cc-c7dbe91ebdbf" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/c/1f261e8ab6" target="_blank" rel="noopener noreferrer">Order on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Chibi+Art" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="cute">
+              <button type="button" class="service-image" aria-label="View cheeb art sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Cheeb_ampersattical_WM.png', 'Cheeb art')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Cheeb_ampersattical_WM.png" alt="Cheeb art sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_cute">Icons &amp; cute art</span>
+                <h3>Cheeb Art</h3>
+                <p class="service-price"><span data-i18n="flat_color">Flat color</span><strong><span class="price-en">$20</span><span class="price-id">Rp80k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Extra character</span><strong>+100%</strong></li><li><span>White outline included</span></li><li><span>Transparent background available</span></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/cheeb-art-furry-feral-humanoid/9074a734-a0f7-42bc-b256-11972e056a12" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Cheeb+Art" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="cute">
+              <button type="button" class="service-image" aria-label="View goober art sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Goober_joemonkey_Watermark.png', 'Goober art')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Goober_joemonkey_Watermark.png" alt="Goober art sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_cute">Icons &amp; cute art</span>
+                <h3>Goober Art</h3>
+                <p class="service-price"><span data-i18n="flat_color">Flat color</span><strong><span class="price-en">$18</span><span class="price-id">Rp70k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Extra character</span><strong>+100%</strong></li><li><span>White outline included</span></li><li><span>Transparent background available</span></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/goober-art/58d0233b-886f-4ed5-b3c9-65f6df4d45a3" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/c/92a35aa3c7" target="_blank" rel="noopener noreferrer">Order on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Goober+Art" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="ajpw">
+              <button type="button" class="service-image" aria-label="View AJPW art sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/AJPW3', 'AJPW art')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/AJPW3" alt="Animal Jam Play Wild art sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_ajpw">AJPW</span>
+                <h3>AJPW Art</h3>
+                <p class="service-price"><span data-i18n="from">Starting at</span><strong><span class="price-en">$30 / 4,500 sapphires</span><span class="price-id">4,500 sapphires · <span data-i18n="idr_quote">IDR via Google Form</span></span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Icon / Headshot</span><strong><span class="price-en">$30 / 4,500 sapphires</span><span class="price-id">4,500 sapphires · <span data-i18n="idr_quote">IDR via Google Form</span></span></strong></li><li><span>Bust</span><strong><span class="price-en">$40 / 6,000 sapphires</span><span class="price-id">6,000 sapphires · <span data-i18n="idr_quote">IDR via Google Form</span></span></strong></li><li><span>Halfbody</span><strong><span class="price-en">$55 / 8,250 sapphires</span><span class="price-id">8,250 sapphires · <span data-i18n="idr_quote">IDR via Google Form</span></span></strong></li><li><span>Fullbody</span><strong><span class="price-en">$75 / 11,250 sapphires</span><span class="price-id">11,250 sapphires · <span data-i18n="idr_quote">IDR via Google Form</span></span></strong></li><li><span>Extra character</span><strong>+80%</strong></li><li><span>Pet</span><strong><span class="price-en">$5 / 500 sapphires</span><span class="price-id">500 sapphires · <span data-i18n="idr_quote">IDR via Google Form</span></span></strong></li><li><span>Creature / Pokémon</span><strong>Quote</strong></li><li><span>Scene</span><strong>Quote</strong></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=AJPW+Art" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="pixel">
+              <button type="button" class="service-image" aria-label="View 50 by 50 pixel art sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/PixelExamples_100x100.gif', '50×50 pixel art')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/PixelExamples_100x100.gif" alt="Pixel art sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_pixel">Pixel art</span>
+                <h3>50×50 Pixel</h3>
+                <p class="service-price"><span data-i18n="transparent_file">Transparent file</span><strong><span class="price-en">$30</span><span class="price-id">Rp100k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Tween animation</span><strong><span class="price-en">$35</span><span class="price-id">Rp125k</span></strong></li><li><span>Extra character</span><strong>+100%</strong></li><li><span>No sketch approval; complex designs are simplified</span></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/50x50-pixel/ebde612e-e49a-4ad0-89e3-680eb412640e" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/c/daa756662f" target="_blank" rel="noopener noreferrer">Order on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=50x50+Pixel" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="pixel">
+              <button type="button" class="service-image" aria-label="View 25 by 25 pixel art sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/TinyExamples.gif', '25×25 pixel art')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/TinyExamples.gif" alt="Tiny pixel art sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_pixel">Pixel art</span>
+                <h3>25×25 Pixel</h3>
+                <p class="service-price"><span data-i18n="transparent_file">Transparent file</span><strong><span class="price-en">$12</span><span class="price-id">Rp50k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Extra character</span><strong>+100%</strong></li><li><span>No sketch approval; complex designs are simplified</span></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/25x25-tiny-sprite/f1d2ab6a-7603-4804-b645-7eef45d034c6" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/c/bb78db153e" target="_blank" rel="noopener noreferrer">Order on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=25x25+Pixel" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="design">
+              <button type="button" class="service-image" aria-label="View custom character design sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/WatermarkBlubellis_CustomDesign.png', 'Custom character design')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/WatermarkBlubellis_CustomDesign.png" alt="Custom character design sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_design">Character design</span>
+                <h3>Custom Character Design</h3>
+                <p class="service-price"><span data-i18n="price_range">Price range</span><strong><span class="price-en">$50–145</span><span class="price-id">Rp250–800k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Mascot / Goober</span><strong><span class="price-en">$50</span><span class="price-id">Rp250k</span></strong></li><li><span>Chibi</span><strong><span class="price-en">$60</span><span class="price-id">Rp350k</span></strong></li><li><span>Non-chibi</span><strong><span class="price-en">$95</span><span class="price-id">Rp550k</span></strong></li><li><span>Mini reference (chibi front + back)</span><strong><span class="price-en">+$50</span><span class="price-id">Rp250k</span></strong></li><li><span>Unshaded by default; major design changes after sketch approval may cost extra.</span></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/custom-design/9a9a467f-ab95-4a82-a018-d4e943745795" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Custom+design" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="design">
+              <button type="button" class="service-image" aria-label="View mystery character design sample" onclick="openLightbox('https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/MysteryDesign_Draigonix.png', 'Mystery character design')">
+                <img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/MysteryDesign_Draigonix.png" alt="Mystery character design sample" loading="lazy" />
+                <span class="service-image-hint"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span data-i18n="view_sample">View sample</span></span>
+              </button>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_design">Character design</span>
+                <h3>Mystery Character Design</h3>
+                <p class="service-price"><span data-i18n="price_range">Price range</span><strong><span class="price-en">$35–125</span><span class="price-id">Rp180–700k</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Mascot / Goober</span><strong><span class="price-en">$35</span><span class="price-id">Rp180k</span></strong></li><li><span>Chibi</span><strong><span class="price-en">$42</span><span class="price-id">Rp250k</span></strong></li><li><span>Non-chibi</span><strong><span class="price-en">$75</span><span class="price-id">Rp450k</span></strong></li><li><span>Mini reference (chibi front + back)</span><strong><span class="price-en">+$50</span><span class="price-id">Rp250k</span></strong></li><li><span>Choose 1–2 themes and a preferred species; no sketch approval.</span></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/mystery-design/4510736e-d160-4660-ab4d-8e841f30844d" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=Mystery+design" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+
+            <article class="service-card" data-category="pngtuber">
+              <div class="service-image service-video">
+                <video controls muted loop preload="none" aria-label="PNGTuber commission video sample">
+                  <source src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/ShowcaseVid_barkcore.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="service-card-content">
+                <span class="service-category" data-i18n="filter_pngtuber">PNGTuber</span>
+                <h3>PNGTuber Remix (Model / Rig)</h3>
+                <p class="service-price"><span data-i18n="price_range">Price range</span><strong><span class="price-en">$35–135+</span><span class="price-id">Rp150k–1M+</span></strong></p>
+                <details class="service-details"><summary data-i18n="service_options">Options &amp; extras</summary>
+                  <ul><li><span>Mascot / Goober</span><strong><span class="price-en">$35</span><span class="price-id">Rp150k</span></strong></li><li><span>Chibi halfbody</span><strong><span class="price-en">$45</span><span class="price-id">Rp250k</span></strong></li><li><span>Chibi fullbody</span><strong><span class="price-en">$60</span><span class="price-id">Rp350k</span></strong></li><li><span>Non-chibi bust</span><strong><span class="price-en">$55</span><span class="price-id">Rp350k</span></strong></li><li><span>Non-chibi halfbody</span><strong><span class="price-en">$70</span><span class="price-id">Rp500k</span></strong></li><li><span>Non-chibi fullbody</span><strong><span class="price-en">$90</span><span class="price-id">Rp700k</span></strong></li><li><span>Rigging / mouse tracking</span><strong>+50%</strong></li><li><span>Extra expressions</span><strong><span class="price-en">+$5</span><span class="price-id">Rp25k</span> each</strong></li><li><span>Items / pets</span><strong><span class="price-en">+$5–50</span><span class="price-id">Rp25k–300k</span> each</strong></li><li><span>Rigging only</span><strong><span class="price-en">$50–60+</span><span class="price-id">Rp100k–350k+</span></strong></li></ul>
+                </details>
+                <div class="service-order-links"><a class="btn btn-sage service-order" data-locale="en" href="https://vgen.co/flurykit/service/-pngtuber-pngtuberemix/0136337e-9c94-4733-baa0-73d8c578219f" target="_blank" rel="noopener noreferrer"><span data-i18n="order_vgen">Order on VGen</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-sub service-order" data-locale="en" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">Ask on Ko-fi<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="btn btn-caramel service-order" data-locale="id" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform?usp=pp_url&amp;entry.111238533=PNGTubeRemix" target="_blank" rel="noopener noreferrer"><span data-i18n="commission_form_id">Pesan lewat Google Form</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+              </div>
+            </article>
+          </div>
+
+          <section class="order-guide" aria-labelledby="orderGuideTitle">
+            <div class="commission-section-heading">
+              <span class="hand-tag" data-i18n="order_guide_tag">Pick the way that feels easiest</span>
+              <h2 id="orderGuideTitle" data-i18n="order_guide_title">Ordering &amp; payment</h2>
+            </div>
+            <article class="order-locale-panel" data-locale="en">
+              <p>For USD commissions, you can order through VGen or Ko-fi. Google Form is also available for custom requests or PayPal invoices. Some Ko-fi listings are available directly from the service cards.</p>
+              <div class="order-platforms">
+                <a class="btn btn-sage" href="https://vgen.co/flurykit" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-store" aria-hidden="true"></i> VGen</a>
+                <a class="btn btn-caramel" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Ko-fi</a>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i> Google Form</a>
+              </div>
+              <p class="payment-label" data-i18n="payments_accepted">Accepted payments</p>
+              <div class="payment-chips"><span>PayPal</span><span>Ko-fi</span><span>VGen</span></div>
+            </article>
+            <article class="order-locale-panel" data-locale="id">
+              <p>Harga lokal ditampilkan dalam IDR. Pesanan dan pembayaran lokal hanya melalui Google Form. Pembayaran tersedia lewat BCA, GoPay, dan ShopeePay. Aku akan menghubungimu dalam bahasa Indonesia.</p>
+              <div class="order-platforms">
+                <a class="btn btn-sage" href="https://docs.google.com/forms/d/e/1FAIpQLSeNfjFBt7yFdPH8gHfg-jCeA_xq2KYD8LHq0LQLTAjzgilKSg/viewform" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i> Pesan lewat Google Form</a>
+              </div>
+              <p class="payment-label" data-i18n="payments_accepted">Metode pembayaran lokal</p>
+              <div class="payment-chips"><span>BCA</span><span>GoPay</span><span>ShopeePay</span></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="reviews-section" aria-labelledby="reviewsTitle">
+          <div class="commission-section-heading reviews-heading">
+            <div>
+              <span class="hand-tag" data-i18n="reviews_tag">Kind words from lovely clients</span>
+              <h2 id="reviewsTitle" data-i18n="reviews_title">Little love notes</h2>
+            </div>
+            <div class="review-controls">
+              <button type="button" id="reviewsPrev" class="btn" aria-label="Previous reviews"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+              <button type="button" id="reviewsNext" class="btn" aria-label="Next reviews"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="reviews-track" id="reviewCarousel" tabindex="0" aria-label="Commission reviews">
+            <article class="review-card">
+              <div class="review-card-heading"><strong>averixi</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">Discord</span>
+              <p>“if youre shy on your first time commissioning an art, kit is ABSOLUTELY your go-to. They're very responsive, always keeping you with updates, bringing a joyful vibe throughout the conversation when discussing about revisions while delivering the peakest final product ive ever seen!! 🦊 Even if you dont have a ref sheet, they are pretty flexible! I used my roblox avatar for my sona and they drew it as if every last drop of passion is used to make your artwork 💖”</p>
+              <button type="button" class="review-art" aria-label="View averixi's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by averixi')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Icon_averixi_Discord_BlueBG_WM.png" alt="Commission artwork shared by averixi" loading="lazy" /></button>
+            </article>
+            <article class="review-card">
+              <div class="review-card-heading"><strong>Hoshi</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">VGen</span>
+              <p>“I’m so over the moon with my commission; my icon tuned out so much better then I could’ve hoped and the lovely artist went above and beyond with updates when they were experiencing delays and even included a little extra which was more then generous ❤️🥹 I’ll definitely be ordering from them again!”</p>
+              <button type="button" class="review-art" aria-label="View Hoshi's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by Hoshi')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/WiggleIcon_Hoshi_WM.gif" alt="Wiggle icon commissioned by Hoshi" loading="lazy" /></button>
+            </article>
+            <article class="review-card">
+              <div class="review-card-heading"><strong>VoidVoyage</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">VGen</span>
+              <p>“Awesome work! Great value and very receptive to feedback, patient with changes, pleasure to work with, thank you!”</p>
+              <button type="button" class="review-art" aria-label="View VoidVoyage's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by VoidVoyage')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/VoidHalfbodyWiggle_Watermark.gif" alt="Artwork commissioned by VoidVoyage" loading="lazy" /></button>
+            </article>
+            <article class="review-card">
+              <div class="review-card-heading"><strong>lobotaumite</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">VGen</span>
+              <p>“I'm super satisfied with FluryKit's work! They were very kind, and I would definitely recommend them.”</p>
+              <button type="button" class="review-art" aria-label="View lobotaumite's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by lobotaumite')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/ShowCase_lobotaumite.gif" alt="Artwork commissioned by lobotaumite" loading="lazy" /></button>
+            </article>
+            <article class="review-card">
+              <div class="review-card-heading"><strong>linkin.bark</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">VGen</span>
+              <p>“a dear friend of mine who goes above and beyond every time!! it's always such a pleasure and an honor to work with them! 🖤🖤🖤”</p>
+              <button type="button" class="review-art" aria-label="View linkin.bark's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by linkin.bark')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Reviews/MiniLinkin_75x75.gif" alt="Artwork commissioned by linkin.bark" loading="lazy" /></button>
+            </article>
+            <article class="review-card">
+              <div class="review-card-heading"><strong>Toji</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">VGen</span>
+              <p>“Super nice artist !! They drew my character amazingly &lt;33 Would 100% recommend ! :D”</p>
+              <button type="button" class="review-art" aria-label="View Toji's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by Toji')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Reviews/ChibiFullbody_TojiWatermark.png" alt="Chibi commissioned by Toji" loading="lazy" /></button>
+            </article>
+            <article class="review-card">
+              <div class="review-card-heading"><strong>Blubellis_</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">VGen</span>
+              <p>“Absolutely love working with Flury! This was like a dream come true seeing my lil skvader get brought to life! So excited to use this like everyday!💙”</p>
+              <button type="button" class="review-art" aria-label="View Blubellis's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by Blubellis')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Reviews/Blubellis_Showcase.gif" alt="Character artwork commissioned by Blubellis" loading="lazy" /></button>
+            </article>
+            <article class="review-card">
+              <div class="review-card-heading"><strong>Ghostblade</strong><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+              <span class="review-source">VGen</span>
+              <p>“They absolutely nailed my idea, it turned out amazing!! I really love it a lot, he is genuinely incredible at bringing your ideas to life!!! She’s always so kind and welcoming to feedback, and I love working with them every time!!!!”</p>
+              <button type="button" class="review-art" aria-label="View Ghostblade's commissioned artwork" onclick="openLightbox(this.querySelector('img').src, 'Commission by Ghostblade')"><img src="https://file.garden/Zi882vZK7yH8-ClP/CommissionExamples/Reviews/FullShadedHalfbody_Ghost_Watermark.png" alt="Halfbody artwork commissioned by Ghostblade" loading="lazy" /></button>
+            </article>
+          </div>
+          <p class="review-invite" data-locale="en">Commissioned me outside VGen? I’d love to hear from you. Share your username (or stay anonymous), platform, commission type, and watermarked artwork through the platform you ordered from.</p>
+          <p class="review-invite" data-locale="id">Pernah komisi di luar VGen? Aku senang banget kalau kamu mau berbagi ulasan. Sertakan username (boleh anonim), platform, jenis komisi, dan karya ber-watermark lewat platform tempat kamu memesan.</p>
+        </section>
+
+        <section class="loyalty-panel" aria-labelledby="stampTitle">
+          <div class="loyalty-heading">
+            <div>
+              <span class="hand-tag" data-i18n="stamp_tag">A little thank-you for repeat clients</span>
+              <h2 id="stampTitle" data-i18n="stamp_title">Loyalty Stamp Card</h2>
+              <p data-locale="en">Earn one stamp for each completed commission of $20 USD or more.</p>
+              <p data-locale="id">Dapatkan satu stempel untuk setiap komisi selesai yang memenuhi batas minimum pada Google Form.</p>
+            </div>
+            <i class="fa-solid fa-stamp loyalty-icon" aria-hidden="true"></i>
+          </div>
+          <div id="stampLoginArea">
+            <div class="stamp-inputs">
+              <label><span data-i18n="ph_user_label">Username</span><input type="text" id="stampUser" placeholder="Username" data-i18n-ph="ph_user" autocomplete="username" /></label>
+              <label><span data-i18n="ph_key_label">Secret key</span><input type="password" id="stampKey" placeholder="Secret Key" data-i18n-ph="ph_key" autocomplete="current-password" /></label>
+              <button type="button" id="checkStampsBtn" class="btn btn-sage" data-i18n="stamp_check">Check my stamps</button>
+            </div>
+            <p id="stampError" class="stamp-error" role="status" style="display: none;"></p>
+          </div>
+          <div id="stampCardArea" class="stamp-card-area" style="display: none;">
+            <div class="stamp-pass">
+              <div class="stamp-pass-heading">
+                <div>
+                  <span class="hand-tag" data-i18n="stamp_card_tag">A little thank-you card</span>
+                  <p class="stamp-welcome"><span data-i18n="stamp_welcome">Welcome back,</span> <strong id="stampNameDisplay"></strong></p>
+                </div>
+                <div class="stamp-count-badge" aria-label="Stamp count">
+                  <strong id="stampCountDisplay">0</strong>
+                  <span>/ 10</span>
+                </div>
+              </div>
+              <p class="stamp-card-note" data-i18n="stamp_progress_note">Collect stamps as you go, then enjoy a little thank-you reward.</p>
+              <div id="stampProgress" class="stamp-progress" role="progressbar" aria-label="Stamp progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                <span id="stampProgressFill"></span>
+              </div>
+              <div class="stamp-progress-caption">
+                <span data-i18n="stamp_collected">Stamps collected</span>
+                <span data-i18n="stamp_goal">10 stamps to a reward</span>
+              </div>
+              <div id="stampGrid" class="stamp-grid" aria-label="Your collected stamps"></div>
+              <button type="button" id="stampLogoutBtn" class="btn stamp-logout"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span data-i18n="stamp_logout">Log out</span></button>
+            </div>
+          </div>
+          <details class="stamp-rewards">
+            <summary data-i18n="stamp_rules">How rewards work</summary>
+            <p data-locale="en">Orders under $20 USD, discounted art, freebies, and adoptables don't earn stamps.</p>
+            <p data-locale="id">Pesanan di bawah batas minimum, karya diskon, gratisan, dan adopt tidak mendapat stempel.</p>
+            <ul>
+              <li><strong>3 stamps</strong> — one free Cheeb</li>
+              <li><strong>5 stamps</strong> — one free Chibi or Headshot</li>
+              <li><strong>10 stamps</strong> — 15% off a regular commission, or two free Chibis</li>
+            </ul>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="tosOverlay" class="overlay" data-close="tos">
+    <div class="modal-panel tos-panel" role="dialog" aria-modal="true" aria-labelledby="tosTitle">
+      <div class="tos-heading">
+        <div>
+          <span class="hand-tag" data-i18n="tos_tag">A quick read before ordering</span>
+          <h2 id="tosTitle" data-i18n="tos_title">Terms of Service</h2>
+        </div>
+        <button type="button" class="btn" data-close="tos" aria-label="Close terms">&times;</button>
+      </div>
+      <div class="tos-copy">
+        <section><h3 data-i18n="tos_credit_title">Credit &amp; usage</h3><p data-i18n="tos_credit">Please credit FluryKit when sharing commissioned artwork when possible. Don't claim my art or character designs as your own.</p></section>
+        <section><h3 data-i18n="tos_time_title">Turnaround &amp; communication</h3><p data-i18n="tos_time">Most commissions take 1–2 weeks once work begins; busy periods may take up to a month after your order reaches the queue. I'll send progress updates, so please check notifications and reply when needed.</p></section>
+        <section><h3 data-i18n="tos_cancel_title">Payment &amp; cancellations</h3><p data-i18n="tos_cancel">You may cancel before payment. After payment, client-requested refunds aren't available. If I must cancel due to an emergency, refunds depend on progress; work not yet started receives a full refund.</p></section>
+        <section><h3 data-i18n="tos_revision_title">Changes &amp; revisions</h3><p data-i18n="tos_revision">Revision limits vary by service. Please check the listing before ordering. Major changes after sketch approval may cost extra; minor mistakes can be corrected.</p></section>
+        <section><h3 data-i18n="tos_design_title">Character designs</h3><p data-i18n="tos_design">Please don't heavily modify or claim my original designs. Credit me as the original designer, and don't increase a design's value unless additional artwork has been added.</p></section>
+      </div>
+      <button type="button" class="btn btn-sage tos-close" data-close="tos" data-i18n="tos_close">Got it!</button>
+    </div>
+  </div>
+
+  <div id="lightboxOverlay" class="overlay" data-close="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" class="lightbox-img" alt="Zoomed image" />
+    <div id="lightboxCaption" class="caption-soft"></div>
+  </div>
+
+  <div class="live-pill">
+    <span class="dot-live"></span>
+    <span id="localTime">--:--</span>
+    <span>•</span>
+    <strong id="currentActivity">Checking...</strong>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>FluryKit</strong> — © <span id="year"></span></div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+        <a href="https://flurykit.carrd.co" target="_blank" aria-label="Carrd"><i class="fa-solid fa-id-card"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

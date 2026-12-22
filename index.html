@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | FluryKit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo-mark">
+          <img src="https://file.garden/Zi882vZK7yH8-ClP/LogoWhite.png" alt="Logo" />
+          <span>FluryKit</span>
+        </a>
+        <span class="hand-tag" data-i18n="temp_tag">~ hellow there!</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="navDrawer" class="nav-strip" aria-label="Primary">
+    <div class="drawer-head">
+      <span class="logo-mark">FluryKit</span>
+      <button type="button" id="closeDrawerBtn" class="hamburger-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-pagedoll">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092418_pvDLPhq4aIFqLZf.png" alt="FluryKit pagedoll" />
+    </div>
+  </nav>
+
+  <main>
+    <section class="home-banner" aria-labelledby="homeTitle">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/129249375_grXC7dlsNp8UEXp.webp?1791646384" alt="Artwork by FluryKit" />
+      <div class="home-banner-content wrap">
+        <span class="hand-tag" data-i18n="hero_tag">A little corner for my art</span>
+        <h1 id="homeTitle" data-i18n="hero_title">Welcome to my art world</h1>
+        <p data-i18n="hero_body">Hellow! Im glad you stopped by. This is a little space where I share my artwork and other creative bits and pieces. Feel free to wander around and see what you find! :D</p>
+        <div class="btn-row">
+          <a href="about.html" class="btn btn-sage" data-i18n="btn_about">About me</a>
+          <a href="commissions.html" class="btn btn-caramel" data-i18n="btn_commissions">Commissions</a>
+          <a href="gallery.html" class="btn" data-i18n="btn_gallery">Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-links">
+      <div class="wrap">
+        <div class="home-links-heading">
+          <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/113159491_iyqkZFZRL9knkx0.gif" alt="" width="50" height="50" />
+          <h2><span data-i18n="home_explore">Find your way around</span></h2>
+        </div>
+
+        <div class="grid-3">
+          <a class="tile home-tile" href="gallery.html">
+            <h3 data-i18n="home_gallery_title">Browse the gallery</h3>
+            <p data-i18n="home_gallery_body">A collection of finished illustrations and favorite pieces.</p>
+            <span class="home-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="tile home-tile" href="commissions.html">
+            <h3 data-i18n="home_commissions_title">Commission info</h3>
+            <p data-i18n="home_commissions_body">See examples, options, and details about commissioning me.</p>
+            <span class="home-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="tile home-tile" href="about.html" id="about">
+            <h3 data-i18n="home_about_title">About me</h3>
+            <p data-i18n="home_about_body">I'm FluryKit, and this little corner is where I share my art, characters, and creative bits. I'm so glad you're here!</p>
+          </a>
+        </div>
+
+        <div class="community-notes" aria-label="Support and community">
+          <div class="support-feature">
+            <div class="support-card">
+              <span class="support-kicker" data-i18n="support_tag">A tiny thank-you?</span>
+              <div class="support-copy">
+                <strong data-i18n="support_title">Enjoying my art?</strong>
+                <p data-i18n="support_body">A little coffee goes a long way in supporting my creative work.</p>
+              </div>
+              <a href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer" class="text-link caramel-link">
+                <span data-i18n="support_button">Buy me a coffee on Ko-fi</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+            <button type="button" class="support-art-button" aria-label="View support artwork" onclick="openLightbox(this.querySelector('img').src, 'Sketch by FluryKit')">
+              <img class="support-art" src="https://file.garden/Zi882vZK7yH8-ClP/_Testing1.png" alt="Sketch artwork by FluryKit" />
+            </button>
+          </div>
+
+          <article class="discord-note" aria-label="About 🌿 Coffee Corner ☕ Discord server">
+            <button type="button" class="discord-banner-button" aria-label="View Discord banner artwork" onclick="openLightbox(this.querySelector('img').src, 'Art by izdaart')">
+              <img class="discord-banner" src="https://f2.toyhou.se/file/f2-toyhou-se/images/113434798_tqc2omnTEwG1Nni.png" alt="Discord Banner" />
+            </button>
+            <div class="discord-note-copy">
+              <span class="discord-kicker" data-i18n="discord_tag">You're invited</span>
+              <h3 class="discord-heading" data-i18n="discord_name">🌿 Coffee Corner ☕</h3>
+              <p class="discord-sub" data-i18n="discord_title">My cozy Discord community</p>
+              <p class="discord-desc" data-i18n="discord_body">Chat, share art, and join in on little updates.</p>
+              <div class="discord-actions">
+                <button type="button" id="openDiscordBtn" class="discord-read-more" data-i18n="discord_read">What's inside?</button>
+                <a class="text-link sage-link" href="https://discord.gg/3EMa7Xxym4" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                  <span data-i18n="discord_join">Join the server</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="creative-timeline" aria-labelledby="timelineTitle">
+          <div class="timeline-heading">
+            <span class="hand-tag" data-i18n="timeline_tag">My creative timeline</span>
+            <h2 id="timelineTitle" data-i18n="timeline_title">Little steps along the way</h2>
+          </div>
+          <div class="timeline-list">
+            <article class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="timeline-year" aria-label="Childhood">Early</span>
+              <div>
+                <h3 data-i18n="timeline_childhood_title">Childhood days</h3>
+                <p data-i18n="timeline_childhood_body">Grew up with a pencil constantly in my hand, filling notebooks with little creatures, ponies and character ideas :D</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time class="timeline-year" datetime="2018">2018</time>
+              <div>
+                <h3 data-i18n="timeline_2018_title">Digital art journey</h3>
+                <p data-i18n="timeline_2018_body">Got my very first tablet and completely fell in love with digital art. I've been drawing digitally ever since!</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <time class="timeline-year" datetime="2024">2024</time>
+              <div>
+                <h3 data-i18n="timeline_2024_title">A big step!</h3>
+                <p data-i18n="timeline_2024_body">Officially opened up my public commissions for the first time ever, turning my passion into something real! &lt;3</p>
+              </div>
+            </article>
+            <article class="timeline-item timeline-current">
+              <time class="timeline-year" datetime="2026">2026</time>
+              <div>
+                <h3 data-i18n="timeline_2026_title">Coffee Corner</h3>
+                <p data-i18n="timeline_2026_body">This is my first time opening a Discord server — a cozy little place for art, updates, and community!</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightboxOverlay" class="overlay" data-close="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" class="lightbox-img" alt="Zoomed image" />
+    <div id="lightboxCaption" class="caption-soft"></div>
+  </div>
+
+  <div id="discordOverlay" class="overlay" data-close="discord">
+    <article class="modal-panel discord-modal" role="dialog" aria-modal="true" aria-labelledby="discordModalTitle">
+      <button type="button" class="discord-modal-close" data-close="discord" aria-label="Close Discord information">&times;</button>
+      <img class="discord-modal-banner" src="https://f2.toyhou.se/file/f2-toyhou-se/images/113434798_tqc2omnTEwG1Nni.png" alt="Discord Banner" />
+      <span class="hand-tag" data-i18n="discord_modal_tag">Welcome to Coffee Corner</span>
+      <h2 id="discordModalTitle" data-i18n="discord_name">🌿 Coffee Corner ☕</h2>
+      <p data-i18n="discord_modal_body">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Add a short introduction here: what the server is for, what members can share, and what kind of events or updates you plan to post.</p>
+      <a class="btn btn-sage" href="https://discord.gg/3EMa7Xxym4" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+        <span data-i18n="discord_join">Join the server</span>
+      </a>
+    </article>
+  </div>
+
+  <div class="live-pill">
+    <span class="dot-live"></span>
+    <span id="localTime">--:--</span>
+    <span>•</span>
+    <strong id="currentActivity">Checking...</strong>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>FluryKit</strong> — © <span id="year"></span></div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+        <a href="https://flurykit.carrd.co" target="_blank" aria-label="Carrd"><i class="fa-solid fa-id-card"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

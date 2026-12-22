@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | FluryKit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo-mark">
+          <img src="https://file.garden/Zi882vZK7yH8-ClP/LogoWhite.png" alt="Logo" />
+          <span>FluryKit</span>
+        </a>
+        <span class="hand-tag" data-i18n="temp_tag">~ hellow there!</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="navDrawer" class="nav-strip" aria-label="Primary">
+    <div class="drawer-head">
+      <span class="logo-mark">FluryKit</span>
+      <button type="button" id="closeDrawerBtn" class="hamburger-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-pagedoll">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092418_pvDLPhq4aIFqLZf.png" alt="FluryKit pagedoll" />
+    </div>
+  </nav>
+
+  <main class="about-page">
+    <section class="about-hero">
+      <div class="about-hero-copy">
+        <span class="hand-tag" data-i18n="about_tag">A little introduction</span>
+        <h1 data-i18n="about_title">Behind the artwork</h1>
+        <p data-i18n="about_intro">Helloww :D This is my little introduction page where you can get to know me, my characters, and the things I love!</p>
+        <div class="about-note">
+          <span>artist note</span>
+          <p>probably drinking coffee while working on another WIP</p>
+        </div>
+      </div>
+      <figure class="about-portrait-wrap">
+        <button type="button" class="about-image-button" aria-label="View portrait artwork" onclick="openLightbox(this.querySelector('img').src, 'Art by Tualptie008')">
+          <img class="about-portrait" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122715650_aAgsb0y92BpLLTb.jpg" alt="Kovy" />
+        </button>
+      </figure>
+    </section>
+
+    <section class="about-spread" aria-label="About FluryKit">
+      <article class="about-bio">
+        <div class="about-bio-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <h2>
+          <span data-i18n="about_hello">Hey there, thank you for visiting!</span>
+          <img class="about-heart" src="https://f2.toyhou.se/file/f2-toyhou-se/images/111697717_d1Oy5dCWV9dupte.png" alt="" />
+        </h2>
+        <p class="about-pronouns" data-i18n="about_pronouns">You can call me <strong>Kit</strong> or <strong>Kovy</strong>, and I go by any pronouns :D</p>
+        <figure class="about-square-art">
+          <button type="button" class="about-image-button" aria-label="View portrait artwork" onclick="openLightbox(this.querySelector('img').src, 'Art by Ponkuro')">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/113692281_26Ww628NQRSjb8z.png" alt="FluryKit portrait artwork" />
+          </button>
+        </figure>
+        <p data-i18n="about_artist">I'm an Indonesian digital artist who loves drawing cute and expressive characters, especially cartoony animals.</p>
+        <p data-i18n="about_dream">I'm currently a college student, and my dream is to make art my full-time job one day. Commissions and store support help me continue my studies and support my family. I'm incredibly grateful for everyone who joins and supports my work ^^</p>
+        <p>I'm always happy and excited to interact with my followers, especially over on Instagram. Thank you for being here and supporting my art journey! <3</p>
+
+        <div class="language-list" aria-label="Languages">
+          <span>English</span>
+          <span>Bahasa Indonesia</span>
+          <span>Hokkien</span>
+          <span>German</span>
+        </div>
+      </article>
+
+      <aside class="about-favorites">
+        <span class="hand-tag" data-i18n="favorites_tag">Little favorites</span>
+        <ul>
+          <li><i class="fa-solid fa-gamepad"></i> Cozy games & Minecraft</li>
+          <li><i class="fa-solid fa-palette"></i> Clip Studio Paint</li>
+          <li><i class="fa-solid fa-mug-hot"></i> Coffee & bread</li>
+          <li><i class="fa-solid fa-crow"></i> Foxes & crows</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="mascot-section" aria-labelledby="mascotTitle">
+      <div class="about-section-heading">
+        <span class="hand-tag" data-i18n="mascot_tag">Meet the little faces</span>
+        <h2 id="mascotTitle" data-i18n="mascot_title">Fursona & mascots</h2>
+      </div>
+
+      <div class="character-dossier">
+        <div class="character-tabs" role="tablist" aria-label="Character profiles">
+          <button type="button" class="character-tab active" role="tab" aria-selected="true" aria-controls="kovy-panel" data-character="kovy">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/thumbnails/114999273_hy8_29753774.jpg?1772365298" alt="" />
+            <span>Kovy</span><small>Fursona</small>
+          </button>
+          <button type="button" class="character-tab" role="tab" aria-selected="false" aria-controls="kit-panel" data-character="kit">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/thumbnails/103333107_Z87.png" alt="" />
+            <span>Kit</span><small>Brand</small>
+          </button>
+          <button type="button" class="character-tab" role="tab" aria-selected="false" aria-controls="neo-panel" data-character="neo">
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/thumbnails/104741118_1qR.gif" alt="" />
+            <span>Neo</span><small>Shop</small>
+          </button>
+        </div>
+
+        <div class="character-pages">
+          <article class="character-page active" id="kovy-panel" data-character-panel="kovy" role="tabpanel">
+            <div class="character-portrait">
+              <img src="https://f2.toyhou.se/file/f2-toyhou-se/thumbnails/114999273_hy8_29753774.jpg?1772365298" alt="Kovy character portrait" onclick="openLightbox(this.src, 'Art by blithelian')" />
+              <span class="character-stamp">01</span>
+            </div>
+            <div class="character-copy">
+              <span class="character-kind">Gentle fox · Artist</span>
+              <h3>Kovy</h3>
+              <p>She's a soft and slightly silly fox who loves making art. Sensitive and a little shy, she's very friendly and always hopes to make new friends along the way!</p>
+              <dl class="character-facts">
+                <div><dt>Role</dt><dd>Personal fursona</dd></div>
+                <div><dt>Mood</dt><dd>Gentle · curious</dd></div>
+                <div><dt>Always drinking</dt><dd>Coffee</dd></div>
+              </dl>
+              <a class="character-link" href="https://toyhou.se/29615640" target="_blank" rel="noopener noreferrer">View on Toyhouse <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </article>
+
+          <article class="character-page" id="kit-panel" data-character-panel="kit" role="tabpanel" hidden>
+            <div class="character-portrait">
+              <img src="https://f2.toyhou.se/file/f2-toyhou-se/thumbnails/103333107_Z87.png" alt="Kit character portrait" onclick="openLightbox(this.src, 'Art by quiet_skye')" />
+              <span class="character-stamp">02</span>
+            </div>
+            <div class="character-copy">
+              <span class="character-kind">Fiery fox · Brand mascot</span>
+              <h3>Kit</h3>
+              <p>He's a fox with little flame elements on his chest and tail. He might look cold or grumpy at first glance but he's actually really kind and friendly! the fiery face of my brand.</p>
+              <dl class="character-facts">
+                <div><dt>Role</dt><dd>Brand mascot</dd></div>
+                <div><dt>Mood</dt><dd>Warm · brave</dd></div>
+                <div><dt>Signature</dt><dd>Little flames</dd></div>
+              </dl>
+              <a class="character-link" href="https://toyhou.se/27679796" target="_blank" rel="noopener noreferrer">View on Toyhouse <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </article>
+
+          <article class="character-page" id="neo-panel" data-character-panel="neo" role="tabpanel" hidden>
+            <div class="character-portrait">
+              <img src="https://f2.toyhou.se/file/f2-toyhou-se/thumbnails/104741118_1qR.gif" alt="Neo character portrait" onclick="openLightbox(this.src, 'Art by Applendix')" />
+              <span class="character-stamp">03</span>
+            </div>
+            <div class="character-copy">
+              <span class="character-kind">Robo-cat · Shop helper</span>
+              <h3>Neo</h3>
+              <p>A tiny robot cat with a little green plant growing on their body. Very small, very playful, and always full of curiosity. Every purchase makes Neo so happy!</p>
+              <dl class="character-facts">
+                <div><dt>Role</dt><dd>Shop mascot</dd></div>
+                <div><dt>Mood</dt><dd>Curious · playful</dd></div>
+                <div><dt>Favorite place</dt><dd>The shop shelf</dd></div>
+              </dl>
+              <a class="character-link" href="https://toyhou.se/33282391" target="_blank" rel="noopener noreferrer">View on Toyhouse <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="best-friend">
+      <div class="about-bio-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <button type="button" class="best-friend-banner" aria-label="View best-friend banner" onclick="openLightbox(this.querySelector('img').src, 'Art by FluryKit')">
+        <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/125128145_NfKaeJctm3PtKjp.png" alt="Blueberry Coffee Duo banner" />
+      </button>
+      <div class="best-friend-body">
+        <div class="best-friend-copy">
+          <span class="hand-tag" data-i18n="bestie_tag">My bestest friend</span>
+          <div class="best-friend-title">
+            <h2 data-i18n="bestie_title">Blueberry Coffee | Kovaliss 🫐☕</h2>
+            <img class="best-friend-pixel" src="https://f2.toyhou.se/file/f2-toyhou-se/images/93063445_JbFaB2SaJYR0Ncy.gif" alt="" />
+          </div>
+          <div class="best-friend-description">
+            <img class="best-friend-pagedoll" src="https://f2.toyhou.se/file/f2-toyhou-se/images/119268726_TZwGzpR6uBCn85u.png" alt="" />
+            <p data-i18n="bestie_body">I couldn't make an about page without shouting out my absolute bestest friend in the whole world, Fowhehszu! We're completely inseparable — sweet, cozy, and always better together. From late-night chats to sharing creative ideas, having her by my side makes every day brighter.</p>
+          </div>
+        </div>
+
+        <div class="friend-scrapbook" aria-label="Photo scrapbook">
+        <button type="button" class="friend-scrapbook-arrow friend-scrapbook-prev" aria-label="Previous memory">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <div class="friend-memory-track">
+          <figure class="friend-memory active" data-caption="Blueberry Coffee Duo">
+            <button type="button" class="friend-photo" onclick="openLightbox(this.querySelector('img').src, 'Art by Fowhehszu')">
+              <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/122922413_sz1AvKczDDAVb5x.png?1783236705" alt="Kovy and Fowhehszu together" />
+            </button>
+            <figcaption>favorite duo ♡</figcaption>
+          </figure>
+          <figure class="friend-memory" data-caption="Will you be my other wing?">
+            <button type="button" class="friend-photo" onclick="openLightbox(this.querySelector('img').src, 'Art by FluryKit')">
+              <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/98690610_vrbSKOVchB7PHNO.png?1744554299" alt="Will you be my other wing?" />
+            </button>
+            <figcaption>♡</figcaption>
+          </figure>
+          <figure class="friend-memory" data-caption="Creative ideas">
+            <button type="button" class="friend-photo" onclick="openLightbox(this.querySelector('img').src, 'Art by FluryKit')">
+              <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092411_qzePO7gp66GPPTK.png" alt="Sharing" />
+            </button>
+            <figcaption>sharing</figcaption>
+          </figure>
+          <figure class="friend-memory" data-caption="Creative ideas">
+            <button type="button" class="friend-photo" onclick="openLightbox(this.querySelector('img').src, 'Animal Jam Classic')">
+              <img src="https://file.garden/Zi882vZK7yH8-ClP/Screenshot%202026-11-09%20221638.png" alt="Sharing" />
+            </button>
+            <figcaption>animal jam classic</figcaption>
+          </figure>
+          <figure class="friend-memory" data-caption="Creative ideas">
+            <button type="button" class="friend-photo" onclick="openLightbox(this.querySelector('img').src, 'Animal Jam Play Wild')">
+              <img src="https://file.garden/Zi882vZK7yH8-ClP/Screenshot%202026-11-11%20222151.png" alt="Sharing" />
+            </button>
+            <figcaption>animal jam play wild</figcaption>
+          </figure>
+          <figure class="friend-memory" data-caption="Creative ideas">
+            <button type="button" class="friend-photo" onclick="openLightbox(this.querySelector('img').src, 'Petit Planet')">
+              <img src="https://file.garden/Zi882vZK7yH8-ClP/Screenshot%20(733).png" alt="Sharing" />
+            </button>
+            <figcaption>petit planet</figcaption>
+          </figure>
+        </div>
+        <button type="button" class="friend-scrapbook-arrow friend-scrapbook-next" aria-label="Next memory">
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        <div class="friend-memory-dots" aria-label="Memory pages"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="lightboxOverlay" class="overlay" data-close="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" class="lightbox-img" alt="Zoomed artwork" />
+    <div id="lightboxCaption" class="caption-soft"></div>
+  </div>
+
+  <div class="live-pill">
+    <span class="dot-live"></span>
+    <span id="localTime">--:--</span>
+    <span>•</span>
+    <strong id="currentActivity">Checking...</strong>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>FluryKit</strong> — © <span id="year"></span></div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+        <a href="https://flurykit.carrd.co" target="_blank" aria-label="Carrd"><i class="fa-solid fa-id-card"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

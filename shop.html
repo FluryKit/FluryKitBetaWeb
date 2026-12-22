@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | FluryKit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo-mark">
+          <img src="https://file.garden/Zi882vZK7yH8-ClP/LogoWhite.png" alt="Logo" />
+          <span>FluryKit</span>
+        </a>
+        <span class="hand-tag" data-i18n="temp_tag">~ hellow there!</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="navDrawer" class="nav-strip" aria-label="Primary">
+    <div class="drawer-head">
+      <span class="logo-mark">FluryKit</span>
+      <button type="button" id="closeDrawerBtn" class="hamburger-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-pagedoll">
+      <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/123092418_pvDLPhq4aIFqLZf.png" alt="FluryKit pagedoll" />
+    </div>
+  </nav>
+
+  <main class="shop-page">
+    <img class="shop-logo" src="https://file.garden/Zi882vZK7yH8-ClP/CommissionFiles/NeoKitLogo.png" alt="NeoKit Shop logo" />
+    <section class="shop-hero">
+      <div class="shop-hero-copy">
+        <span class="hand-tag" data-i18n="shop_tag">The little shop</span>
+        <h1 data-i18n="shop_title">Find a little piece of my world</h1>
+        <p data-i18n="shop_intro">Original art assets and physical merchandise, made or partnered carefully for you.</p>
+      </div>
+      <div class="shop-counter" aria-label="Shop status">
+        <div class="shop-counter-sign">
+          <span>shop status</span>
+          <strong>Getting ready</strong>
+        </div>
+        <button type="button" id="neoDialogueBtn" class="shop-mascot-button" aria-label="Show Neo shop message">
+          <img src="https://f2.toyhou.se/file/f2-toyhou-se/images/100845220_2jQ765NzSLjsdV9.gif" alt="Neo shop mascot" />
+        </button>
+        <p id="neoDialogue" class="shop-mascot-dialogue">Welcome, friend! The shop is still getting ready ♡</p>
+      </div>
+    </section>
+
+    <section class="shop-routes" aria-labelledby="shopRoutesTitle">
+      <div class="shop-section-heading">
+        <span class="hand-tag" data-i18n="shop_routes_tag">Choose a storefront</span>
+        <h2 id="shopRoutesTitle" data-i18n="shop_routes_title">Where to shop</h2>
+      </div>
+
+      <article class="shop-route shop-route-featured">
+        <div class="shop-route-icon" aria-hidden="true"><i class="fa-solid fa-mug-hot"></i></div>
+        <div class="shop-route-copy">
+          <h3>Ko-fi Shop</h3>
+          <p>Some items are handcrafted at my desk. For acrylic and similar production items, I partner with a manufacturer. Handmade orders include a little thank-you token.</p>
+        </div>
+        <a class="shop-route-link" href="https://ko-fi.com/flurykit" target="_blank" rel="noopener noreferrer">
+          <span>Visit store</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <article class="shop-route">
+        <div class="shop-route-icon" aria-hidden="true"><i class="fa-solid fa-shop"></i></div>
+        <div class="shop-route-copy">
+          <h3>ACGGoods Portal</h3>
+          <p>For main merchandise print lines, ACGGoods handles checkout, manufacturing, packaging, and fulfillment directly to you.</p>
+        </div>
+        <a class="shop-route-link" href="https://acggoods.com/store/flurykit?from=share" target="_blank" rel="noopener noreferrer">
+          <span>Browse portal</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <article class="shop-route">
+        <div class="shop-route-icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div class="shop-route-copy">
+          <h3>Local Orders <span>(Indonesia)</span></h3>
+          <p>Custom orders within Indonesia use a Google Form. I’ll contact you directly to confirm the item total and shipping cost.</p>
+        </div>
+        <a class="shop-route-link" href="https://forms.gle/g22KUaZcAKjz3Yr88" target="_blank" rel="noopener noreferrer">
+          <span>Google Form</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+    </section>
+
+    <section class="shop-coming-soon" aria-labelledby="shopComingTitle">
+      <div class="shop-coming-heading">
+        <span class="hand-tag">Shop window</span>
+        <h2 id="shopComingTitle">A few shelves are still empty</h2>
+      </div>
+      <div class="shop-shelf" aria-label="Upcoming product shelves">
+        <div class="shop-shelf-item"><i class="fa-solid fa-star"></i><span>Stickers</span><small>coming soon</small></div>
+        <div class="shop-shelf-item"><i class="fa-solid fa-image"></i><span>Prints</span><small>coming soon</small></div>
+        <div class="shop-shelf-item"><i class="fa-solid fa-key"></i><span>Others</span><small>coming soon</small></div>
+      </div>
+    </section>
+
+    <aside class="shop-note">
+      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      <p>Items fulfilled through different storefronts may vary slightly in color or finish. Some items may also be exclusive to one storefront.</p>
+    </aside>
+
+    <section class="shop-feedback" aria-labelledby="shopFeedbackTitle">
+      <div>
+        <span class="hand-tag" data-i18n="shop_feedback_tag">A little help for the shop</span>
+        <h2 id="shopFeedbackTitle" data-i18n="shop_feedback_title">Bought something or have an idea?</h2>
+      </div>
+      <p>Share a photo, leave a review, or suggest an item you would like to see made.</p>
+      <div class="shop-feedback-links">
+        <a class="btn" href="https://forms.gle/DHwz3KWtnxCPmxZC8" target="_blank" rel="noopener noreferrer">Share a review</a>
+        <a class="btn" href="https://forms.gle/btuQbuDUF1KETADd6" target="_blank" rel="noopener noreferrer">Suggest a product</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="live-pill">
+    <span class="dot-live"></span>
+    <span id="localTime">--:--</span>
+    <span>•</span>
+    <strong id="currentActivity">Checking...</strong>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div><strong>FluryKit</strong> — © <span id="year"></span></div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/flurykits/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@flurykit" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://twitter.com/flurykit" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://bsky.app/profile/flurykit.bsky.social" target="_blank" aria-label="Bluesky"><i class="fa-solid fa-feather"></i></a>
+        <a href="https://toyhou.se/flurykit" target="_blank" aria-label="Toyhouse"><i class="fa-solid fa-house"></i></a>
+        <a href="https://flurykit.carrd.co" target="_blank" aria-label="Carrd"><i class="fa-solid fa-id-card"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
