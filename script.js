@@ -7,12 +7,12 @@ const SITE_NAV_GROUPS = [
   {
     labelKey: 'grp_main',
     links: [
-      { href: 'index.html', key: 'nav_home', fallback: 'Home' },
-      { href: 'about.html', key: 'nav_about', fallback: 'About' },
-      { href: 'commissions.html', key: 'nav_commissions', fallback: 'Commissions' },
-      { href: 'shop.html', key: 'nav_shop', fallback: 'Shop' },
-      { href: 'contact.html', key: 'nav_contact', fallback: 'Contact' },
-      { href: 'gallery.html', key: 'nav_gallery', fallback: 'Gallery' }
+      { href: 'home', key: 'nav_home', fallback: 'Home' },
+      { href: 'about', key: 'nav_about', fallback: 'About' },
+      { href: 'gallery', key: 'nav_gallery', fallback: 'Gallery' },
+      { href: 'shop', key: 'nav_shop', fallback: 'Shop' },
+      { href: 'commissions', key: 'nav_commissions', fallback: 'Commissions' },
+      { href: 'contact', key: 'nav_contact', fallback: 'Contact' }
     ]
   },
   {
